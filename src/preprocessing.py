@@ -310,7 +310,8 @@ class DataPreprocessor:
             # Auto-detect categorical columns
             categorical_columns = df.select_dtypes(include=['object', 'category']).columns.tolist()
             # Exclude certain columns
-            exclude = ['datetime', 'route']
+            # price_category is binned from the target (price), so it must not become a feature
+            exclude = ['id', 'datetime', 'route', 'price_category']
             categorical_columns = [col for col in categorical_columns if col not in exclude]
         
         df = df.copy()
@@ -403,7 +404,8 @@ def prepare_features_for_modeling(df, target_column='price'):
     numerical_features = [
         'distance', 'hour', 'day_of_week', 'month',
         'is_weekend', 'is_rush_hour', 'is_night', 'is_holiday',
-        'price_per_mile', 'hourly_demand', 'weather_severity'
+        # price_per_mile is left out: it is computed from the target (price)
+        'hourly_demand', 'weather_severity'
     ]
     
     # Add encoded categorical features

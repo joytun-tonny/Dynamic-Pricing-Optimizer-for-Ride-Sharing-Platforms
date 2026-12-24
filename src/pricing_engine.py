@@ -169,8 +169,7 @@ class DynamicPricingEngine:
             'is_night': 1 if (hour >= 22 or hour <= 5) else 0,
             'is_holiday': 1 if is_holiday else 0,
             'weather_severity': self._weather_to_severity(weather),
-            'hourly_demand': current_demand,
-            'price_per_mile': distance * 2.5  # Rough estimate
+            'hourly_demand': current_demand
         }
         
         # Add temperature if provided
